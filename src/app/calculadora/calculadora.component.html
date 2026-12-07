@@ -1,0 +1,41 @@
+<main class="page">
+  <section class="calculator" aria-label="Calculadora">
+    <header class="calculator__header">
+      <div class="brand-mark" aria-hidden="true">∑</div>
+      <div>
+        <p class="eyebrow">HERRAMIENTA</p>
+        <h1>Calculadora</h1>
+      </div>
+      <span class="status-dot" aria-label="Lista para usar"></span>
+    </header>
+
+    <div class="display" aria-live="polite" aria-atomic="true">
+      <p class="display__expression">{{ expression || 'Introduce una operación' }}</p>
+      <p class="display__value">{{ display }}</p>
+      @if (errorMessage) {
+        <p class="display__error" role="alert">{{ errorMessage }}</p>
+      }
+    </div>
+
+    <div class="keypad" aria-label="Teclas de la calculadora">
+      <button class="key key--utility" type="button" (click)="clear()" aria-label="Borrar todo">AC</button>
+      <button class="key key--operator" type="button" (click)="chooseOperator('/')" aria-label="Dividir">÷</button>
+      <button class="key key--number" type="button" (click)="enterDigit('7')">7</button>
+      <button class="key key--number" type="button" (click)="enterDigit('8')">8</button>
+      <button class="key key--number" type="button" (click)="enterDigit('9')">9</button>
+      <button class="key key--operator" type="button" (click)="chooseOperator('*')" aria-label="Multiplicar">×</button>
+      <button class="key key--number" type="button" (click)="enterDigit('4')">4</button>
+      <button class="key key--number" type="button" (click)="enterDigit('5')">5</button>
+      <button class="key key--number" type="button" (click)="enterDigit('6')">6</button>
+      <button class="key key--operator" type="button" (click)="chooseOperator('-')" aria-label="Restar">−</button>
+      <button class="key key--number" type="button" (click)="enterDigit('1')">1</button>
+      <button class="key key--number" type="button" (click)="enterDigit('2')">2</button>
+      <button class="key key--number" type="button" (click)="enterDigit('3')">3</button>
+      <button class="key key--operator" type="button" (click)="chooseOperator('+')" aria-label="Sumar">+</button>
+      <button class="key key--number key--zero" type="button" (click)="enterDigit('0')">0</button>
+      <button class="key key--number" type="button" (click)="enterDecimal()" aria-label="Punto decimal">.</button>
+      <button class="key key--equals" type="button" (click)="calculateResult()" aria-label="Resultado">=</button>
+    </div>
+    <footer class="calculator__footer">Operaciones simples, resultados claros.</footer>
+  </section>
+</main>
